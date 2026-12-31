@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:maintenance_id",
+ "creation": "2026-04-04 17:48:29.747452",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "maintenance_id",
+  "vehicle",
+  "vehicle_number",
+  "maintenance_date",
+  "column_break_vytz",
+  "maintenance_type",
+  "service_category",
+  "maintenance_details_section",
+  "service_provider__garage_name",
+  "contact_number",
+  "odometer_reading_km",
+  "column_break_zytr",
+  "description_of_work",
+  "parts_replaced",
+  "inventory_information_section",
+  "company",
+  "warehouse",
+  "items",
+  "cost_information_section",
+  "labour_cost",
+  "maintenance_cost",
+  "parts_cost",
+  "column_break_vlwx",
+  "other_charges",
+  "total_cost",
+  "stock_entry",
+  "schedule_section",
+  "next_service_date",
+  "next_maintenance_km",
+  "status",
+  "documents_section",
+  "bill__invoice_attachment",
+  "maintenance_receipt",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "maintenance_id",
+   "fieldtype": "Data",
+   "label": "Maintenance ID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vehicle",
+   "options": "Logistics Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "maintenance_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Maintenance Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_vytz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maintenance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Maintenance Type",
+   "options": "General Service\nEngine Repair\nOil Change\nTyre Change\nBrake Service\nBattery Replacement\nInsurance Renewal\nBill Book Renewal\nFitness / Jach Pass Renewal\nWashing / Cleaning\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "service_category",
+   "fieldtype": "Select",
+   "label": "Service Category",
+   "options": "Preventive\nCorrective\nEmergency"
+  },
+  {
+   "fieldname": "maintenance_details_section",
+   "fieldtype": "Section Break",
+   "label": "Maintenance Details"
+  },
+  {
+   "fieldname": "service_provider__garage_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Service Provider / Garage Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "odometer_reading_km",
+   "fieldtype": "Int",
+   "label": "Odometer Reading (KM)"
+  },
+  {
+   "fieldname": "column_break_zytr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description_of_work",
+   "fieldtype": "Small Text",
+   "label": "Description of Work"
+  },
+  {
+   "fieldname": "parts_replaced",
+   "fieldtype": "Small Text",
+   "label": "Parts Replaced"
+  },
+  {
+   "fieldname": "cost_information_section",
+   "fieldtype": "Section Break",
+   "label": "Cost Information"
+  },
+  {
+   "fieldname": "maintenance_cost",
+   "fieldtype": "Currency",
+   "label": "Maintenance Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost"
+  },
+  {
+   "fieldname": "parts_cost",
+   "fieldtype": "Currency",
+   "label": "Parts Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vlwx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_charges",
+   "fieldtype": "Currency",
+   "label": "Other Charges"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Cost",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "next_service_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Next Service Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "next_maintenance_km",
+   "fieldtype": "Int",
+   "label": "Next Maintenance KM"
+  },
+  {
+   "default": "Completed",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Scheduled\nIn Progress\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "bill__invoice_attachment",
+   "fieldtype": "Attach",
+   "label": "Bill / Invoice Attachment"
+  },
+  {
+   "fieldname": "maintenance_receipt",
+   "fieldtype": "Attach",
+   "label": "Maintenance Receipt"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "inventory_information_section",
+   "fieldtype": "Section Break",
+   "label": "Inventory Information"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Vehicle Maintenance Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-07 16:07:37.524176",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Vehicle Maintenance",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "maintenance_id"
+}

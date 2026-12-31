@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-03-24 16:01:29.803026",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "driver_report_section",
+  "driver",
+  "from_date",
+  "to_date",
+  "summary_section",
+  "generate_report",
+  "report_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "driver_report_section",
+   "fieldtype": "Section Break",
+   "label": "Driver Report "
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver Name ",
+   "options": "Logistics Driver"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date"
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "button_color": "Primary",
+   "fieldname": "generate_report",
+   "fieldtype": "Button",
+   "label": "Generate Report "
+  },
+  {
+   "fieldname": "report_html",
+   "fieldtype": "HTML",
+   "label": "Report HTML"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-23 18:18:36.164456",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Driver Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

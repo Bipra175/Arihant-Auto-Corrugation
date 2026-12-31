@@ -1,0 +1,276 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "VPS-.YYYY.-.####",
+ "creation": "2026-04-04 17:48:49.214345",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_infromation_section",
+  "stock_id",
+  "part_name",
+  "part_code",
+  "part_category",
+  "column_break_rafd",
+  "brand",
+  "description",
+  "vehicle_information_section",
+  "vehicle",
+  "vehicle_ownership_type",
+  "stock_information_section",
+  "minimum_stock_level",
+  "stock_status",
+  "available_quantity",
+  "unit",
+  "transaction__entry_details_section",
+  "transaction_type",
+  "transaction_date",
+  "quantity",
+  "reference_type",
+  "purchase__cost_details_section",
+  "unit_price",
+  "total_amount",
+  "supplier",
+  "column_break_ddrx",
+  "bill_no",
+  "purchase_date",
+  "remark",
+  "maintenance_link_section",
+  "linked_maintenance_record",
+  "extra_information_section",
+  "remarks_column",
+  "warehouse__store_location",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_infromation_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Infromation"
+  },
+  {
+   "fieldname": "stock_id",
+   "fieldtype": "Data",
+   "label": "Stock ID",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "part_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Part Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "part_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Part Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "part_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Part Category",
+   "options": "Tyre\nBattery\nEngine\nBrake\nOil\nFilter\nElectrical\nBody Part\nOther"
+  },
+  {
+   "fieldname": "column_break_rafd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Brand"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "vehicle_information_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Information"
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Logistics Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_ownership_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Vehicle Ownership Type",
+   "options": "Own Vehicle\nHired Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stock_information_section",
+   "fieldtype": "Section Break",
+   "label": "Stock Information"
+  },
+  {
+   "fieldname": "minimum_stock_level",
+   "fieldtype": "Float",
+   "label": "Minimum Stock Level"
+  },
+  {
+   "fieldname": "stock_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Stock Status",
+   "options": "Available\nLow Stock\nOut of Stock\nUsed\nOrdered",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "available_quantity",
+   "fieldtype": "Float",
+   "label": "Available Quantity"
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "Piece\nLiter\nSet\nKg"
+  },
+  {
+   "fieldname": "transaction__entry_details_section",
+   "fieldtype": "Section Break",
+   "label": "Transaction / Entry Details"
+  },
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "label": "Transaction Type",
+   "options": "Stock In\nStock Out"
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Transaction Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_type",
+   "fieldtype": "Select",
+   "label": "Reference Type",
+   "options": "Purchase\nVehicle Maintenance\nTrip Usage\nManual Entry"
+  },
+  {
+   "fieldname": "purchase__cost_details_section",
+   "fieldtype": "Section Break",
+   "label": "Purchase / Cost Details"
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Unit Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Data",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "column_break_ddrx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bill_no",
+   "fieldtype": "Data",
+   "label": "Bill No"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark"
+  },
+  {
+   "fieldname": "maintenance_link_section",
+   "fieldtype": "Section Break",
+   "label": "Maintenance Link"
+  },
+  {
+   "fieldname": "linked_maintenance_record",
+   "fieldtype": "Link",
+   "label": "Linked Maintenance Record",
+   "options": "Vehicle Maintenance",
+   "reqd": 1
+  },
+  {
+   "fieldname": "extra_information_section",
+   "fieldtype": "Section Break",
+   "label": "Extra Information"
+  },
+  {
+   "fieldname": "remarks_column",
+   "fieldtype": "Column Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "warehouse__store_location",
+   "fieldtype": "Data",
+   "label": "Warehouse / Store Location"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-23 18:17:07.696981",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Vehicle Parts Stock",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:customer",
+ "creation": "2026-04-16 17:00:02.876761",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section_section",
+  "customer",
+  "contact_number",
+  "address",
+  "column_break_wise",
+  "tax_and_billing_details_section_section",
+  "pan_number",
+  "credit_limit",
+  "column_break_inrx",
+  "opening_due_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information section"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Number ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_wise",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_and_billing_details_section_section",
+   "fieldtype": "Section Break",
+   "label": "Tax and Billing Details section"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "PAN Number"
+  },
+  {
+   "fieldname": "credit_limit",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Credit Limit"
+  },
+  {
+   "fieldname": "column_break_inrx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opening_due_amount",
+   "fieldtype": "Currency",
+   "label": "Due Amount"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-23 18:08:56.149193",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Logistic Customer",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "customer,contact_number",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer"
+}

@@ -1,0 +1,39 @@
+{
+ "chart_name": "Tax Overview",
+ "chart_type": "Report",
+ "creation": "2026-04-12 11:43:03.693438",
+ "currency": "NPR",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{}",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-06-24 17:52:25.268029",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Tax Overview",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "report_name": "Tax Overview",
+ "roles": [],
+ "show_values_over_chart": 0,
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Line",
+ "use_report_chart": 0,
+ "x_field": "trip_date",
+ "y_axis": [
+  {
+   "color": "#7ea7cc",
+   "y_field": "vat_amount"
+  },
+  {
+   "color": "#EC864B",
+   "y_field": "tds_amount"
+  }
+ ]
+}

@@ -1,0 +1,889 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:trip_id",
+ "creation": "2026-03-19 12:03:45.682471",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "trip_details_section",
+  "trip_id",
+  "order_id",
+  "trip_date",
+  "vehicle_no",
+  "column_break_oakl",
+  "driver_name",
+  "driver_advance_amount",
+  "from_location",
+  "to_location",
+  "to_location_multi",
+  "distance_km",
+  "section_break_tkkd",
+  "customer_details",
+  "load_and_client_details_section",
+  "weight_ton",
+  "rate",
+  "total_amount",
+  "column_break_dcpp",
+  "client_name",
+  "goods_type",
+  "advance_amt",
+  "payment_details_section",
+  "vat_bill_no",
+  "bill_amount",
+  "vat_rate",
+  "column_break_tpmb",
+  "tds_amount",
+  "tds_rate",
+  "vat_amount",
+  "receivable_amount",
+  "attachments_and_completion_section",
+  "trip_status",
+  "column_break_bybg",
+  "completion_date",
+  "distance_info_section",
+  "starting_km",
+  "column_break_dist_1",
+  "ending_km",
+  "column_break_dist_2",
+  "total_km",
+  "fuel_info_section",
+  "starting_fuel_litres",
+  "column_break_fuel_1",
+  "added_fuel_quantity",
+  "column_break_fuel_2",
+  "fuel_consumed_litres",
+  "closing_fuel_litres",
+  "column_break_fuel_3",
+  "average_km_per_litre",
+  "driver_expense_details",
+  "fuel_quantity",
+  "fuel_price_rate",
+  "fuel_expense",
+  "fuel_expense_attachment",
+  "labour_expense",
+  "transport_expense",
+  "transport_expense_attachment",
+  "other_expense",
+  "expense_remarks",
+  "other_expense_attachment",
+  "chalani_road_tax",
+  "chalan_attachment",
+  "expenses_total_amount",
+  "column_break_sdhx",
+  "add_driver_maintenance",
+  "driver_maintenance_total_amount",
+  "driver_maintenance_records",
+  "driver_maintenance_details",
+  "driver_company",
+  "company_expense_details_section",
+  "column_break_dqoo",
+  "company_fuel_price_rate",
+  "company_fuel_expense",
+  "company_fuel_expense_attachment",
+  "company_labour_expense",
+  "company_transport_expense",
+  "company_transport_expense_attachment",
+  "company_other_expense",
+  "company_other_expense_attachment",
+  "company_chalani_road_tax",
+  "company_chalan_attachment",
+  "company_expense_remarks",
+  "company_expenses_total_amount",
+  "column_break_vgfh",
+  "add_company_maintenance",
+  "company_maintenance_total_amount",
+  "company_maintenance_records",
+  "company_maintenance_details",
+  "fuel_expenses_section",
+  "fuel_expenses",
+  "trip_expenses",
+  "financial_report_detail_section",
+  "driver_total_expense",
+  "total_expense_amount",
+  "due_amount",
+  "total_gross_payment",
+  "column_break_mnqs",
+  "gross_income",
+  "total_income_with_vat",
+  "income_without_vat",
+  "net_income_with_vat",
+  "return_leg_section",
+  "has_return_leg",
+  "return_col_1",
+  "return_status",
+  "return_date",
+  "return_load_section",
+  "return_from_location",
+  "return_col_2",
+  "return_to_location",
+  "return_customer_details",
+  "return_weight_ton",
+  "return_col_3",
+  "return_rate",
+  "return_col_4",
+  "return_total_amount",
+  "total_income_section",
+  "onward_income",
+  "return_col_5",
+  "return_income",
+  "return_col_6",
+  "total_trip_income",
+  "custom_trip_date_bs",
+  "challan_no",
+  "custom_challan_entry_date",
+  "custom_trip_entry_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "trip_details_section",
+   "fieldtype": "Section Break",
+   "label": "Trip Details"
+  },
+  {
+   "fieldname": "trip_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Trip ID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "trip_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Trip Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vehicle No",
+   "options": "Logistics Vehicle"
+  },
+  {
+   "fieldname": "order_id",
+   "fieldtype": "Link",
+   "label": "Order Title",
+   "options": "Order Management"
+  },
+  {
+   "fieldname": "driver_advance_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Driver Advance Amount",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_oakl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Driver Name",
+   "mask": 1,
+   "options": "Logistics Driver"
+  },
+  {
+   "fieldname": "from_location",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From Location ",
+   "options": "Logistics Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_location",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "To Location",
+   "options": "Trip Destination",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance Km "
+  },
+  {
+   "fieldname": "load_and_client_details_section",
+   "fieldtype": "Section Break",
+   "label": "Load and Client Details"
+  },
+  {
+   "fieldname": "weight_ton",
+   "fieldtype": "Float",
+   "label": "Weight Ton",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Rate"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dcpp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_name",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Customer Name",
+   "options": "Logistic Customer"
+  },
+  {
+   "fieldname": "goods_type",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Goods Type"
+  },
+  {
+   "fieldname": "advance_amt",
+   "fieldtype": "Currency",
+   "label": "Advance Amt"
+  },
+  {
+   "fieldname": "payment_details_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Details"
+  },
+  {
+   "fieldname": "vat_bill_no",
+   "fieldtype": "Data",
+   "label": "VAT Bill No"
+  },
+  {
+   "fieldname": "bill_amount",
+   "fieldtype": "Currency",
+   "label": "Bill Amount",
+   "read_only": 1
+  },
+  {
+   "default": "13",
+   "fieldname": "vat_rate",
+   "fieldtype": "Percent",
+   "hidden": 1,
+   "label": "VAT Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tpmb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tds_amount",
+   "fieldtype": "Currency",
+   "label": "TDS Amount",
+   "read_only": 1
+  },
+  {
+   "default": "1.5",
+   "fieldname": "tds_rate",
+   "fieldtype": "Percent",
+   "hidden": 1,
+   "label": "TDS Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receivable_amount",
+   "fieldtype": "Currency",
+   "label": "Receivable Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachments_and_completion_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments and Completion"
+  },
+  {
+   "default": "Open",
+   "fieldname": "trip_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Trip Status",
+   "options": "Open\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_bybg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "completion_date",
+   "fieldtype": "Date",
+   "label": "Completion Date",
+   "options": "Pending\n\nCompleted\n\nCancelled"
+  },
+  {
+   "fieldname": "driver_expense_details",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Driver Expense Details"
+  },
+  {
+   "fieldname": "fuel_quantity",
+   "fieldtype": "Currency",
+   "label": "Fuel Quantity (In Litres)"
+  },
+  {
+   "fieldname": "fuel_price_rate",
+   "fieldtype": "Currency",
+   "label": "Fuel Price Rate"
+  },
+  {
+   "fieldname": "fuel_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Fuel Expense",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Driver Fuel Expense Attachment"
+  },
+  {
+   "fieldname": "labour_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Labour Loading/Unloading Expenses"
+  },
+  {
+   "fieldname": "transport_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Transport Expense"
+  },
+  {
+   "fieldname": "transport_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Driver Transport Expense Attachment"
+  },
+  {
+   "fieldname": "other_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Other Expense"
+  },
+  {
+   "fieldname": "expense_remarks",
+   "fieldtype": "Small Text",
+   "label": "Driver Expense Remarks"
+  },
+  {
+   "fieldname": "other_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Driver Other Expense Attachment"
+  },
+  {
+   "fieldname": "chalani_road_tax",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Driver Chalani Road Tax",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "chalan_attachment",
+   "fieldtype": "Attach",
+   "label": "Driver Chalan Attachment"
+  },
+  {
+   "fieldname": "expenses_total_amount",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Driver Expenses Total Amount",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sdhx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "add_driver_maintenance",
+   "fieldtype": "Button",
+   "label": " + Add Driver Maintenance"
+  },
+  {
+   "fieldname": "driver_maintenance_total_amount",
+   "fieldtype": "Currency",
+   "label": "Driver Maintenance Total Amount",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "driver_maintenance_records",
+   "fieldtype": "HTML",
+   "label": "Driver Maintenance Records"
+  },
+  {
+   "fieldname": "driver_maintenance_details",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Driver Maintenance Details",
+   "options": "Trip Maintenance Detail"
+  },
+  {
+   "fieldname": "driver_company",
+   "fieldtype": "Currency",
+   "label": "Driver Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_expense_details_section",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Company Expense Details"
+  },
+  {
+   "fieldname": "column_break_dqoo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_fuel_price_rate",
+   "fieldtype": "Currency",
+   "label": "Company Fuel Price Rate"
+  },
+  {
+   "fieldname": "company_fuel_expense",
+   "fieldtype": "Currency",
+   "label": "Company Fuel Expense"
+  },
+  {
+   "fieldname": "company_fuel_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Company Fuel Expense Attachment"
+  },
+  {
+   "fieldname": "company_labour_expense",
+   "fieldtype": "Currency",
+   "label": "Company Labour Loading/Unloading Expenses"
+  },
+  {
+   "fieldname": "company_transport_expense",
+   "fieldtype": "Currency",
+   "label": "Company Transport Expense"
+  },
+  {
+   "fieldname": "company_transport_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Company Transport Expense Attachment"
+  },
+  {
+   "fieldname": "company_other_expense",
+   "fieldtype": "Currency",
+   "label": "Company Other Expense"
+  },
+  {
+   "fieldname": "company_other_expense_attachment",
+   "fieldtype": "Attach",
+   "label": "Company Other Expense Attachment"
+  },
+  {
+   "fieldname": "company_chalani_road_tax",
+   "fieldtype": "Currency",
+   "label": "Company Chalani Road Tax"
+  },
+  {
+   "fieldname": "company_chalan_attachment",
+   "fieldtype": "Attach",
+   "label": "Company Chalan Attachment"
+  },
+  {
+   "fieldname": "company_expense_remarks",
+   "fieldtype": "Small Text",
+   "label": "Company Expense Remarks"
+  },
+  {
+   "fieldname": "company_expenses_total_amount",
+   "fieldtype": "Currency",
+   "label": "Company Expenses Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vgfh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "add_company_maintenance",
+   "fieldtype": "Button",
+   "label": " + Add Company Maintenance"
+  },
+  {
+   "fieldname": "company_maintenance_total_amount",
+   "fieldtype": "Currency",
+   "label": "Company Maintenance Total Amount",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_maintenance_records",
+   "fieldtype": "HTML",
+   "label": "Company Maintenance Records "
+  },
+  {
+   "fieldname": "company_maintenance_details",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Company Maintenance Details",
+   "options": "Trip Maintenance Detail"
+  },
+  {
+   "fieldname": "financial_report_detail_section",
+   "fieldtype": "Section Break",
+   "label": "Financial Details",
+   "not_nullable": 1
+  },
+  {
+   "fieldname": "driver_total_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Total Expense",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_expense_amount",
+   "fieldtype": "Currency",
+   "label": "Total Expense Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Due Amount"
+  },
+  {
+   "fieldname": "total_gross_payment",
+   "fieldtype": "Currency",
+   "label": "Total Gross Payment"
+  },
+  {
+   "fieldname": "column_break_mnqs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_income",
+   "fieldtype": "Currency",
+   "label": "Gross Income",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_income_with_vat",
+   "fieldtype": "Currency",
+   "label": "Total Income with VAT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "income_without_vat",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Income Without VAT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_income_with_vat",
+   "fieldtype": "Currency",
+   "label": "Net Income With VAT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_expenses_section",
+   "fieldtype": "Section Break",
+   "label": "Fuel Expenses"
+  },
+  {
+   "fieldname": "fuel_expenses",
+   "fieldtype": "Table",
+   "label": "Fuel Expenses",
+   "options": "Fuel Expense"
+  },
+  {
+   "fieldname": "trip_expenses",
+   "fieldtype": "Table",
+   "label": "Trip Expenses",
+   "options": "Trip Expense"
+  },
+  {
+   "fieldname": "section_break_tkkd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer_details",
+   "fieldtype": "Table",
+   "label": "Customer Details",
+   "options": "Challan Customer Details"
+  },
+  {
+   "fieldname": "return_leg_section",
+   "fieldtype": "Section Break",
+   "label": "Return Leg (Optional)"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_return_leg",
+   "fieldtype": "Check",
+   "label": "Has Return Leg?"
+  },
+  {
+   "default": "Pending",
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_status",
+   "fieldtype": "Select",
+   "label": "Return Status",
+   "options": "Pending\nCompleted"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "label": "Return Date"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_load_section",
+   "fieldtype": "Section Break",
+   "label": "Return Load Details"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_from_location",
+   "fieldtype": "Link",
+   "label": "Return From Location",
+   "options": "Logistics Location"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_to_location",
+   "fieldtype": "Link",
+   "label": "Return To Location",
+   "options": "Logistics Location"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_customer_details",
+   "fieldtype": "Table",
+   "label": "Return Customer Details",
+   "options": "Challan Customer Details"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_weight_ton",
+   "fieldtype": "Float",
+   "label": "Return Weight Ton"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_rate",
+   "fieldtype": "Currency",
+   "label": "Return Rate"
+  },
+  {
+   "depends_on": "eval:doc.has_return_leg",
+   "fieldname": "return_total_amount",
+   "fieldtype": "Currency",
+   "label": "Return Freight Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_income_section",
+   "fieldtype": "Section Break",
+   "label": "Total Trip Income Summary"
+  },
+  {
+   "fieldname": "onward_income",
+   "fieldtype": "Currency",
+   "label": "Onward Income",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_income",
+   "fieldtype": "Currency",
+   "label": "Return Income",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_trip_income",
+   "fieldtype": "Currency",
+   "label": "Total Trip Income",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_col_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_col_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_col_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_location_multi",
+   "fieldtype": "Table MultiSelect",
+   "label": "To Location(s)",
+   "options": "Trip Destination"
+  },
+  {
+   "fieldname": "custom_trip_date_bs",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Trip Date BS",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "custom_challan_entry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Challan Entry Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "custom_trip_entry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trip Entry Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "distance_info_section",
+   "fieldtype": "Section Break",
+   "label": "Distance Information"
+  },
+  {
+   "fieldname": "starting_km",
+   "fieldtype": "Float",
+   "label": "Starting KM"
+  },
+  {
+   "fieldname": "column_break_dist_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ending_km",
+   "fieldtype": "Float",
+   "label": "Ending KM"
+  },
+  {
+   "fieldname": "column_break_dist_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_km",
+   "fieldtype": "Float",
+   "label": "Total KM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_info_section",
+   "fieldtype": "Section Break",
+   "label": "Fuel Information"
+  },
+  {
+   "fieldname": "starting_fuel_litres",
+   "fieldtype": "Float",
+   "label": "Starting Fuel (Litres)"
+  },
+  {
+   "fieldname": "column_break_fuel_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "added_fuel_quantity",
+   "fieldtype": "Float",
+   "label": "Added Fuel Quantity"
+  },
+  {
+   "fieldname": "column_break_fuel_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_consumed_litres",
+   "fieldtype": "Float",
+   "label": "Fuel Consumed (Litres)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closing_fuel_litres",
+   "fieldtype": "Float",
+   "label": "Closing Fuel (Litres)"
+  },
+  {
+   "fieldname": "column_break_fuel_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_km_per_litre",
+   "fieldtype": "Float",
+   "label": "Average KM/Litre",
+   "read_only": 1
+  },
+  {
+   "fieldname": "challan_no",
+   "fieldtype": "Data",
+   "label": "Challan No"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-09-06 16:46:27.159592",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Logistics Trip",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "trip_id"
+}

@@ -1,0 +1,582 @@
+<style>
+  .print-format {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    box-sizing: border-box !important;
+  }
+
+  @media print {
+    .print-format {
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      box-sizing: border-box !important;
+    }
+
+    .invoice-footer-section {
+      page-break-before: avoid !important;
+      page-break-inside: avoid !important;
+    }
+  }
+</style>
+
+
+<div style="font-family: Arial, sans-serif; color: #333; background: #fff; font-size: 14px; width: 100%; max-width: none; margin: 0; padding: 6px 0 0 0; box-sizing: border-box;">
+
+  {% set sales_order_ref = doc.items[0].sales_order if doc.items and doc.items[0].sales_order else "" %}
+  {% set pay_method = frappe.db.get_value('Sales Order', sales_order_ref, 'custom_payment_gateway') if sales_order_ref else (doc.get("custom_payment_gateway") or doc.get("mode_of_payment")) %}
+
+  <table style="width: 100%; border: none; border-collapse: collapse;">
+    <tr style="border: none;">
+
+      <td style="border: none; width: 55%; vertical-align: top; text-align: left;">
+
+        <img
+          src="{{ frappe.db.get_value('Company', doc.company, 'company_logo') or '/files/example-logo.png' }}"
+          style="
+            max-height: 120px;
+            max-width: 330px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 0 8px 0;
+            padding: 0;
+          "
+        >
+
+        <div style="font-size: 13px; color: #555; line-height: 1.6;">
+
+          {{ frappe.db.get_value('Address', {'link_name': doc.company}, 'address_line1') or 'Example business address' }}<br>
+
+          {{ frappe.db.get_value('Company', doc.company, 'phone_no') or '000-0000000' }}<br>
+
+          {{ frappe.db.get_value('Company', doc.company, 'email') or 'billing@example.invalid' }}<br>
+
+          PAN No: {{ doc.get("custom_pan_no") or "N/A" }}
+          &nbsp;|&nbsp;
+          VAT No: {{ doc.get("custom_vat_no") or frappe.db.get_value('Company', doc.company, 'tax_id') or "N/A" }}
+
+        </div>
+
+      </td>
+
+
+      <td style="border: none; width: 45%; vertical-align: top; text-align: right;">
+
+        <div style="font-size: 12px; color: #999; letter-spacing: 1px; font-weight: bold;">
+          INVOICE
+        </div>
+
+        <div style="
+          font-size: 24px;
+          color: #1a1a1a;
+          font-weight: bold;
+          margin-top: 4px;
+          white-space: nowrap;
+          word-break: keep-all;
+          overflow-wrap: normal;
+        ">
+          #{{ doc.name }}
+        </div>
+
+        <div style="font-size: 13px; color: #999; margin-top: 6px; white-space: nowrap;">
+          Invoice Date: {{ doc.get_formatted("posting_date") }}
+        </div>
+
+      </td>
+
+    </tr>
+  </table>
+
+
+  <div style="
+    background: #eafaf0;
+    border-left: 4px solid #2ecc71;
+    padding: 10px 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1a1a1a;
+  ">
+
+    &#9679;&nbsp; Order Confirmed &amp; Payment Method
+    {{ pay_method or "N/A" }}
+
+  </div>
+
+
+  <table style="width: 100%; border: none; margin-top: 16px; table-layout: fixed;">
+
+    <tr style="border: none;">
+
+      <td style="border: none; width: 42%; vertical-align: top;">
+
+        <div style="font-size: 11px; color: #999; letter-spacing: 1px; font-weight: bold;">
+          INVOICE TO:
+        </div>
+
+        <div style="font-size: 16px; margin-top: 6px; color: #1a1a1a;">
+          <b>Name:</b> {{ doc.customer_name }}
+        </div>
+
+
+        <div style="font-size: 14px; margin-top: 7px; line-height: 1.65;">
+
+          {% set addr = doc.get("customer_address") %}
+
+          {% if addr %}
+
+            {% set addr_line1 = frappe.db.get_value('Address', addr, 'address_line1') %}
+            {% set addr_line2 = frappe.db.get_value('Address', addr, 'address_line2') %}
+            {% set addr_city = frappe.db.get_value('Address', addr, 'city') %}
+            {% set addr_state = frappe.db.get_value('Address', addr, 'state') %}
+            {% set addr_country = frappe.db.get_value('Address', addr, 'country') %}
+            {% set addr_phone = frappe.db.get_value('Address', addr, 'phone') %}
+
+            <b>Address:</b> {{ addr_line1 or "" }}<br>
+
+            {% if addr_line2 %}
+              <b>Landmark:</b> {{ addr_line2 }}<br>
+            {% endif %}
+
+            <b>City:</b> {{ addr_city or "" }}<br>
+
+            <b>Province:</b> {{ addr_state or "" }}<br>
+
+            <b>Country:</b> {{ addr_country or "" }}<br>
+
+            <b>Mobile No.:</b> {{ addr_phone or doc.get("contact_mobile") or "" }}<br>
+
+          {% endif %}
+
+          <b>Email:</b> {{ doc.get("contact_email") or "" }}
+
+        </div>
+
+      </td>
+
+
+      <td style="border: none; width: 36%; vertical-align: top; padding-left: 12px;">
+
+        <div style="font-size: 11px; color: #999; letter-spacing: 1px; font-weight: bold;">
+          ORDER INFO
+        </div>
+
+        <div style="font-size: 13px; margin-top: 6px; line-height: 1.7;">
+
+          <div style="white-space: nowrap; word-break: keep-all; overflow-wrap: normal;">
+            <b>Order:</b> #{{ sales_order_ref or doc.name }}
+          </div>
+
+          <div style="white-space: nowrap;">
+            <b>Date:</b> {{ doc.get_formatted("posting_date") }}
+          </div>
+
+          <div style="white-space: nowrap;">
+            <b>Items:</b> {{ doc.items|length }}
+          </div>
+
+        </div>
+
+      </td>
+
+
+      <td style="border: none; width: 22%; vertical-align: top; padding-left: 10px;">
+
+        <div style="
+          font-size: 11px;
+          color: #999;
+          letter-spacing: 1px;
+          font-weight: bold;
+          white-space: nowrap;
+        ">
+          PAYMENT METHOD
+        </div>
+
+
+        {% if pay_method and pay_method|lower not in ["bank transfer", "cash", ""] %}
+
+        <div style="margin-top: 8px;">
+
+          <span style="
+            display: inline-block;
+            background: #eafaf0;
+            color: #1a8a4a;
+            border: 1px solid #2ecc71;
+            padding: 5px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+          ">
+
+            &#10003; {{ pay_method }}
+
+          </span>
+
+        </div>
+
+
+        {% else %}
+
+        <table style="border: none; margin-top: 6px; font-size: 12px;">
+
+          <tr style="border: none;">
+
+            <td style="border: none; color: #666; padding: 2px 12px 2px 0;">
+              A/C No:
+            </td>
+
+            <td style="border: none; font-weight: bold; padding: 2px 0;">
+              {{ doc.get("custom_bank_account_no") or "N/A" }}
+            </td>
+
+          </tr>
+
+
+          <tr style="border: none;">
+
+            <td style="border: none; color: #666; padding: 2px 12px 2px 0;">
+              A/C Name:
+            </td>
+
+            <td style="border: none; font-weight: bold; padding: 2px 0;">
+              {{ doc.get("custom_bank_account_name") or "N/A" }}
+            </td>
+
+          </tr>
+
+
+          <tr style="border: none;">
+
+            <td style="border: none; color: #666; padding: 2px 12px 2px 0;">
+              Branch:
+            </td>
+
+            <td style="border: none; font-weight: bold; padding: 2px 0;">
+              {{ doc.get("custom_bank_name") or "N/A" }}
+            </td>
+
+          </tr>
+
+        </table>
+
+        {% endif %}
+
+      </td>
+
+    </tr>
+
+  </table>
+
+
+  <table style="
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    table-layout: fixed;
+  ">
+
+    <colgroup>
+      <col style="width: 7%;">
+      <col style="width: 45%;">
+      <col style="width: 19%;">
+      <col style="width: 10%;">
+      <col style="width: 19%;">
+    </colgroup>
+
+    <thead>
+
+      <tr style="border-bottom: 1px solid #eee;">
+
+        <th style="
+          padding: 6px 8px;
+          text-align: left;
+          font-size: 12px;
+          letter-spacing: 1px;
+          color: #999;
+          border: none;
+          white-space: nowrap;
+        ">
+          NO.
+        </th>
+
+        <th style="
+          padding: 6px 8px;
+          text-align: left;
+          font-size: 12px;
+          letter-spacing: 1px;
+          color: #999;
+          border: none;
+          white-space: nowrap;
+        ">
+          PRODUCT DESCRIPTION
+        </th>
+
+        <th style="
+          padding: 6px 8px;
+          text-align: right;
+          font-size: 12px;
+          letter-spacing: 1px;
+          color: #999;
+          border: none;
+          white-space: nowrap;
+        ">
+          PRICE
+        </th>
+
+        <th style="
+          padding: 6px 8px;
+          text-align: right;
+          font-size: 12px;
+          letter-spacing: 1px;
+          color: #999;
+          border: none;
+          white-space: nowrap;
+        ">
+          QTY
+        </th>
+
+        <th style="
+          padding: 6px 8px;
+          text-align: right;
+          font-size: 12px;
+          letter-spacing: 1px;
+          color: #999;
+          border: none;
+          white-space: nowrap;
+        ">
+          TOTAL
+        </th>
+
+      </tr>
+
+    </thead>
+
+
+    <tbody>
+
+      {% for item in doc.items %}
+
+      <tr style="border-bottom: 1px solid #f5f5f5;">
+
+        <td style="
+          padding: 6px 8px;
+          font-size: 15px;
+          border: none;
+          white-space: nowrap;
+        ">
+          {{ "%02d"|format(item.idx) }}
+        </td>
+
+        <td style="
+          padding: 6px 8px;
+          font-size: 15px;
+          border: none;
+          white-space: nowrap;
+          overflow: hidden;
+        ">
+          {{ item.item_name }}
+        </td>
+
+        <td style="
+          padding: 6px 8px;
+          font-size: 15px;
+          text-align: right;
+          border: none;
+          white-space: nowrap;
+        ">
+          {{ item.get_formatted("rate", doc) }}
+        </td>
+
+        <td style="
+          padding: 6px 8px;
+          font-size: 15px;
+          text-align: right;
+          border: none;
+          white-space: nowrap;
+        ">
+          {{ item.qty }}
+        </td>
+
+        <td style="
+          padding: 6px 8px;
+          font-size: 15px;
+          text-align: right;
+          border: none;
+          font-weight: bold;
+          white-space: nowrap;
+        ">
+          {{ item.get_formatted("amount", doc) }}
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </tbody>
+
+  </table>
+
+
+  <div style="text-align: right; margin-top: 5px;">
+
+    <table style="
+      width: 310px;
+      border: none;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-left: auto;
+    ">
+
+      <tr style="border: none;">
+
+        <td style="
+          border: none;
+          padding: 3px 0;
+          color: #666;
+          text-align: left;
+          white-space: nowrap;
+          width: 48%;
+        ">
+          Subtotal:
+        </td>
+
+        <td style="
+          border: none;
+          text-align: right;
+          padding: 3px 0;
+          white-space: nowrap;
+          width: 52%;
+        ">
+          {{ doc.get_formatted("total") }}
+        </td>
+
+      </tr>
+
+
+      <tr style="border: none;">
+
+        <td style="
+          border: none;
+          padding: 3px 0;
+          color: #666;
+          text-align: left;
+          white-space: nowrap;
+        ">
+          Discount:
+        </td>
+
+        <td style="
+          border: none;
+          text-align: right;
+          padding: 3px 0;
+          white-space: nowrap;
+        ">
+          {{ doc.get_formatted("discount_amount") }}
+        </td>
+
+      </tr>
+
+
+      <tr style="border-top: 1px solid #ddd;">
+
+        <td style="
+          border: none;
+          padding: 7px 0 0 0;
+          font-size: 17px;
+          font-weight: bold;
+          text-align: left;
+          white-space: nowrap;
+        ">
+          Total Amount:
+        </td>
+
+        <td style="
+          border: none;
+          text-align: right;
+          padding: 7px 0 0 0;
+          font-size: 17px;
+          font-weight: bold;
+          white-space: nowrap;
+        ">
+          {{ doc.get_formatted("grand_total") }}
+        </td>
+
+      </tr>
+
+    </table>
+
+  </div>
+
+
+  <div class="invoice-footer-section">
+
+    <p style="font-size: 13px; color: #1a1a1a; font-weight: bold; margin-top: 8px; margin-bottom: 0;">
+
+      Amount in Words: {{ (doc.get("in_words") or "").replace("NPR ", "") }}
+
+    </p>
+
+
+    <div style="
+      background: #f8f8f8;
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 3px;
+    ">
+
+      <table style="
+        width: 100%;
+        border: none;
+        border-collapse: collapse;
+        margin: 0;
+        padding: 0;
+      ">
+
+        <tr style="border: none;">
+
+          <td style="
+            border: none;
+            width: 52%;
+            vertical-align: middle;
+            font-size: 10.5px;
+            color: #1a1a1a;
+            line-height: 1.25;
+            padding: 0;
+          ">
+
+            <b>Thank you for shopping with the company!</b><br>
+
+            <span style="color: #666;">
+              For queries: billing@example.invalid &middot; 000-0000000
+            </span>
+
+          </td>
+
+
+          <td style="
+            border: none;
+            width: 48%;
+            vertical-align: middle;
+            text-align: right;
+            font-size: 9.5px;
+            color: #999;
+            line-height: 1.25;
+            padding: 0;
+          ">
+
+            This is a computer-generated invoice and this is not Tax/VAT invoice.<br>
+            This invoice does not require a signature.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

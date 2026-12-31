@@ -1,0 +1,197 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:vehicle_no",
+ "creation": "2026-03-18 13:25:28.478921",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vehicle_details_section",
+  "vehicle_no",
+  "vehicle_id",
+  "bill_book_no",
+  "bill_book_no_copy",
+  "bill_book_attachment",
+  "bill_book_expiry_date",
+  "route_permit_id",
+  "route_permit_date",
+  "route_permit_attachment",
+  "route_permit_expiry_date",
+  "sangh_id",
+  "sangh_date",
+  "sangh_attachment",
+  "column_break_llhh",
+  "insurance_no",
+  "nsurance_company",
+  "insurance_expiry_date",
+  "insurance_attachment",
+  "jach_pass_id",
+  "jach_pass_entry_date",
+  "jach_pass_attachment",
+  "jach_pass_expiry_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "vehicle_details_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Details"
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Vehicle No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "vehicle_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Vehicle ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bill_book_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bill Book No"
+  },
+  {
+   "fieldname": "bill_book_no_copy",
+   "fieldtype": "Data",
+   "label": "Bill Book No Copy"
+  },
+  {
+   "fieldname": "bill_book_attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Bill Book Attachment"
+  },
+  {
+   "fieldname": "bill_book_expiry_date",
+   "fieldtype": "Date",
+   "label": "Bill Book Expiry Date"
+  },
+  {
+   "fieldname": "route_permit_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Route Permit ID"
+  },
+  {
+   "fieldname": "route_permit_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Route Permit Date"
+  },
+  {
+   "fieldname": "route_permit_attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Route Permit Attachment"
+  },
+  {
+   "fieldname": "route_permit_expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Route Permit Expiry Date"
+  },
+  {
+   "fieldname": "sangh_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sangh ID"
+  },
+  {
+   "fieldname": "sangh_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Sangh Date"
+  },
+  {
+   "fieldname": "sangh_attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Sangh Attachment"
+  },
+  {
+   "fieldname": "column_break_llhh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Insurance No"
+  },
+  {
+   "fieldname": "nsurance_company",
+   "fieldtype": "Data",
+   "label": "Insurance Company"
+  },
+  {
+   "fieldname": "insurance_expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Insurance Expiry Date"
+  },
+  {
+   "fieldname": "insurance_attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Insurance Attachment"
+  },
+  {
+   "fieldname": "jach_pass_id",
+   "fieldtype": "Data",
+   "label": "Jach Pass ID"
+  },
+  {
+   "fieldname": "jach_pass_entry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Jach Pass Entry Date"
+  },
+  {
+   "fieldname": "jach_pass_attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Jach Pass Attachment"
+  },
+  {
+   "fieldname": "jach_pass_expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Jach Pass Expiry Date"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-23 18:20:14.205181",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Logistics Vehicle",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

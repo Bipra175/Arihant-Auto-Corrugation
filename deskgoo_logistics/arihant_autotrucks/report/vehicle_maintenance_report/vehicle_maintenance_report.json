@@ -1,0 +1,69 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-07-10 17:06:07.577231",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "mandatory": 0,
+   "options": "Logistics Vehicle",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "mandatory": 0,
+   "options": "Scheduled\nIn Progress\nCompleted\nCancelled",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "garage",
+   "fieldtype": "Data",
+   "label": "Garage",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-07-12 13:36:13.050550",
+ "modified_by": "Administrator",
+ "module": "Arihant AutoTrucks",
+ "name": "Vehicle Maintenance Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\r\n    vm.name AS \"Maintenance ID:Link/Vehicle Maintenance:170\",\r\n    vm.vehicle AS \"Vehicle:Link/Logistics Vehicle:150\",\r\n    vm.maintenance_date AS \"Maintenance Date:Date:120\",\r\n    vm.service_provider__garage_name AS \"Garage:Data:170\",\r\n    vm.odometer_reading_km AS \"Odometer (KM):Float:120\",\r\n\r\n    IFNULL((\r\n        SELECT SUM(vmi.amount)\r\n        FROM `tabVehicle Maintenance Item` vmi\r\n        WHERE vmi.parent = vm.name\r\n    ),0) AS \"Inside Maintenance:Currency:150\",\r\n\r\n    IFNULL((\r\n        SELECT SUM(omd.amount)\r\n        FROM `tabOutside Maintenance Detail` omd\r\n        WHERE omd.parent = vm.name\r\n    ),0) AS \"Outside Maintenance:Currency:150\",\r\n\r\n    vm.total_cost AS \"Total Cost:Currency:140\",\r\n\r\n    (\r\n        SELECT COUNT(*)\r\n        FROM `tabVehicle Maintenance Item` vmi\r\n        WHERE vmi.parent = vm.name\r\n    ) AS \"Inside Items:Int:100\",\r\n\r\n    (\r\n        SELECT COUNT(*)\r\n        FROM `tabOutside Maintenance Detail` omd\r\n        WHERE omd.parent = vm.name\r\n    ) AS \"Outside Items:Int:100\",\r\n\r\n    vm.next_service_date AS \"Next Service Date:Date:120\",\r\n\r\n    vm.status AS \"Status:Data:120\",\r\n\r\n    vm.description_of_work AS \"Description:Small Text:250\"\r\n\r\nFROM `tabVehicle Maintenance` vm\r\n\r\nWHERE 1=1\r\n\r\n\r\nORDER BY\r\n    vm.maintenance_date DESC,\r\n    vm.vehicle",
+ "ref_doctype": "Vehicle Maintenance",
+ "reference_report": "Vehicle Maintenance",
+ "report_name": "Vehicle Maintenance Report",
+ "report_script": "",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "timeout": 0
+}
